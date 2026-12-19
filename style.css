@@ -1,0 +1,225 @@
+
+:root {
+    --fundo: #0f1117;
+    --card-bg: #191c25;
+    --verdeDoPix: #34d399;
+    --text-color: #f1f5f9;
+    --textoSecundario: #94a3b8;
+    --borda: #2d3340;
+    --vermelhoDaTristeza: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundo);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+/* O cabecalho precisa ter respeito */
+
+.cabecalho {
+    margin-bottom: 35px;
+}
+
+.cabecalho h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+}
+
+.cabecalho p {
+    color: var(--textoSecundario);
+    margin-top: 6px;
+}
+
+/* Os numeros que importam */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 24px;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card h2 {
+    font-size: 14px;
+    color: var(--textoSecundario);
+    font-weight: 500;
+}
+
+.card p {
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#dinheiroSuado {
+    color: var(--verdeDoPix);
+}
+
+/* Aqui comeca o corre */
+
+.areaDeGanhos,
+.history {
+    background: var(--card-bg);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.areaDeGanhos h2,
+.history h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+#earningsForm {
+    display: grid;
+    gap: 10px;
+}
+
+label {
+    font-size: 14px;
+    color: var(--textoSecundario);
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 8px;
+    background: var(--fundo);
+    color: var(--text-color);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-size: 15px;
+    color-scheme: dark;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--verdeDoPix);
+}
+
+/* O lendario botao do dinheiro */
+
+.botaoDaFortuna {
+    background: var(--verdeDoPix);
+    color: #052e16;
+    border: none;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.botaoDaFortuna:hover {
+    background: #10b981;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+th,
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--borda);
+}
+
+th {
+    color: var(--textoSecundario);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+td {
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: #222632;
+}
+
+/* Adeus dinheiro imaginario */
+
+.delete-btn {
+    background: transparent;
+    color: var(--vermelhoDaTristeza);
+    border: 1px solid var(--vermelhoDaTristeza);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: var(--vermelhoDaTristeza);
+    color: white;
+}
+
+footer {
+    text-align: center;
+    color: var(--textoSecundario);
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+/* Celular tambem merece dignidade */
+
+@media (max-width: 650px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .container {
+        padding: 24px 16px;
+    }
+
+    .cabecalho h1 {
+        font-size: 25px;
+    }
+
+    .card p {
+        font-size: 26px;
+    }
+
+    .areaDeGanhos,
+    .history {
+        padding: 18px;
+    }
+}
